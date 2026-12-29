@@ -120,7 +120,9 @@ class TestCopyrightNoticeChecker:
 
             assert mock_contains_fn.call_count == 2
             for filename in filenames:
-                mock_contains_fn.assert_any_call(filename, mock_return_parse)
+                mock_contains_fn.assert_any_call(
+                    filename, mock_return_parse, ignore_empty_files=False
+                )
 
             if expected_side_effect is None:
                 assert return_value == expected_return
@@ -153,6 +155,7 @@ class TestCopyrightNoticeChecker:
                 filenames=filenames,
                 notice_path=notice,
                 enforce_all=True,
+                ignore_empty_files=False,
             )
             if side_effect is None:
                 assert exit_code == expected_return

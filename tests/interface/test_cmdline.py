@@ -48,6 +48,7 @@ class TestCmdline:
             list(file_paths),
             "copyright.txt",
             enforce_all=False,
+            ignore_empty_files=False,
         )
 
     def test_with_notice(self, file_paths):
@@ -60,6 +61,7 @@ class TestCmdline:
             list(file_paths),
             notice_file,
             enforce_all=False,
+            ignore_empty_files=False,
         )
 
     def test_with_enforce_all(self, file_paths):
@@ -71,4 +73,15 @@ class TestCmdline:
             list(file_paths),
             "copyright.txt",
             enforce_all=True,
+            ignore_empty_files=False,
+        )
+
+    def test_with_ignore_empty_files(self, file_paths):
+        TestCmdline._test_call(
+            file_paths,
+            ["--ignore-empty-files"],
+            list(file_paths),
+            "copyright.txt",
+            enforce_all=False,
+            ignore_empty_files=True,
         )
