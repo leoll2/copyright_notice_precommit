@@ -45,7 +45,7 @@ def notice(request):
 # Note: make a copy to allow creating two instances of the same fixture
 # and avoid aliasing within tests:
 # https://stackoverflow.com/questions/36100624/
-notice_cpy = notice
+notice_copy = notice
 
 
 @pytest.fixture

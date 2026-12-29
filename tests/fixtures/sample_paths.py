@@ -2,6 +2,7 @@
 # mypy: ignore-errors
 
 """Fixtures to generate sample file-system paths"""
+
 import os
 from sys import platform
 

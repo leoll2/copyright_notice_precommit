@@ -10,7 +10,7 @@ import os
 from unittest.mock import patch
 
 import pytest
-from scripts.copyright_notice import CopyrightNoticeChecker
+from scripts.copyright_notice import CopyrightNoticeChecker, main
 from scripts.error import (
     CopyrightNoticeParsingError,
     CopyrightNoticeTemplateFileNotFoundError,
@@ -44,6 +44,36 @@ class TestNoticeDetection:
             )
             == should_be_found
         ), show_file_and_notice(source_code_full_path, notice_as_file)
+
+    def test_empty_file(self, tmp_path, notice_once_as_file, caplog):
+        source = tmp_path / "__init__.py"
+        source.touch()
+        args = ["--notice", str(notice_once_as_file), "--enforce-all", str(source)]
+
+        assert main(args) == 1
+        caplog.clear()
+        assert main(["--ignore-empty-files"] + args) == 0
+        assert not caplog.records
+
+    def test_ignore_empty_files_still_checks_nonempty_files(
+        self, tmp_path, notice_once_as_file
+    ):
+        empty = tmp_path / "__init__.py"
+        empty.touch()
+        other = tmp_path / "other.py"
+        other.write_text("\n")
+        args = [
+            "--notice",
+            str(notice_once_as_file),
+            "--ignore-empty-files",
+            "--enforce-all",
+            str(empty),
+            str(other),
+        ]
+
+        assert main(args) == 1
+        other.write_bytes(notice_once_as_file.read_bytes())
+        assert main(args) == 0
 
     def test_missing_notice(self, source_code_once_as_file):
         notice_path = "/nonexisting/path"

@@ -14,6 +14,7 @@ Any of these sections can be empty/missing (i.e. null string).
 The above sections are assumed to be concatenated;
 a line-break is inserted if not already present.
 """
+
 import itertools
 
 import lorem
@@ -58,12 +59,12 @@ def source_code_once_as_file(source_code_once, tmp_path):  # type: ignore
 
 
 @pytest.fixture(params=itertools.product(DUMMY_TEXTS, DUMMY_TEXTS))
-def source_code_with_notice(notice_cpy, request):  # type: ignore
+def source_code_with_notice(notice_copy, request):  # type: ignore
     preamble: str = request.param[0]
     body: str = request.param[1]
     post_preamble_lb = "\n" if not preamble.endswith("\n") else ""
-    post_notice_lb = "\n" if not notice_cpy.endswith("\n") else ""
-    yield preamble + post_preamble_lb + notice_cpy + post_notice_lb + body, notice_cpy
+    post_notice_lb = "\n" if not notice_copy.endswith("\n") else ""
+    yield preamble + post_preamble_lb + notice_copy + post_notice_lb + body, notice_copy
 
 
 @pytest.fixture

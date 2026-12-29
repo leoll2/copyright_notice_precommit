@@ -24,6 +24,10 @@ To install this hook, add the following to your `.pre-commit-config.yaml`:
 ```
 with `--notice` pointing to a template file containing the copyright to match.
 
+By default, empty files also require a copyright notice. To skip zero-byte files
+such as an empty `__init__.py`, use `args: [--notice=copyright.txt, --ignore-empty-files]`.
+Files containing only spaces or line breaks still require a notice.
+
 *Note: the template file must contain exclusively the copyright notice as text.
 It's recommended not to insert extra spaces or linebreaks at the beginning and end of the file.*
 
