@@ -89,16 +89,16 @@ class TestCopyrightNoticeChecker:
         notice = "copyright.txt"
 
         if expected_side_effect is not None:
-            pytest_raises_ctx = pytest.raises(expected_side_effect)
+            raises_ctx = pytest.raises(expected_side_effect)
         else:
-            pytest_raises_ctx = nullcontext()
+            raises_ctx = nullcontext()
 
-        mock_parse_ctx = patch("scripts.copyright_notice.parse_file_as_bytes")
-        mock_contains_ctx = patch.object(
+        parse_ctx = patch("scripts.copyright_notice.parse_file_as_bytes")
+        contains_ctx = patch.object(
             CopyrightNoticeChecker, "file_contains_valid_notice"
         )
 
-        with mock_parse_ctx as mock_parse_fn, mock_contains_ctx as mock_contains_fn, pytest_raises_ctx:  # noqa: E501
+        with parse_ctx as mock_parse_fn, contains_ctx as mock_contains_fn, raises_ctx:
             mock_parse_fn.return_value = mock_return_parse
             mock_contains_fn.return_value = mock_return_contains
             if side_effect_parse is not None:

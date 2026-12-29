@@ -4,6 +4,7 @@
 """
 Test command-line options parsing
 """
+
 import os
 import shlex
 from typing import List, Sequence
